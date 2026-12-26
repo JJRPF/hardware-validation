@@ -84,6 +84,21 @@ features:
     note: Fedora 45 -86, OS fw 27.2. FaceTime HD Camera (platform:384000000.isp, /dev/video0)
       with aurora-camera-denoise confirmed working by owner.
     state: working
+  capture-privacy-overlay:
+    aura: 1.0.0b23.1
+    by: JJRPF
+    date: '2026-12-26'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261226-omarchy-92-sweep3.md
+    kernel: ecade607cd56
+    note: 'Omarchy -92, OS fw 27.2 (mBoot-20457.61.4). Kernel boot log shows capture_privacy:
+      mode 0 (off: desktops show their own indicator), style auto, panel off: revoke,
+      camera: auto; /sys/class/misc/capture-privacy present, /sys/module/capture_privacy/parameters/
+      reports camera=auto, mode=0, panel_off=revoke, position=0,0, style=auto, uncovered=0,
+      and /sys/devices/platform/soc/384000000.isp/capture_active reads 0. Remains
+      partial: kernel capture_privacy module, misc device, and ISP capture_active
+      sysfs verified live; GNOME Settings / fullscreen visual overlay test not run
+      on Omarchy/Hyprland.'
+    state: partial
   cpu-info:
     aura: 1.0.0b23.1-1-g839d6986
     by: bayasdev
@@ -273,6 +288,19 @@ features:
       210k 4K randread IOPS (284k 4-job); online TRIM confirmed (+5.0 GiB drive discards
       after deleting 4 GiB file); 12/12 deep sleeps with zero storage errors.'
     state: working
+  nvram:
+    aura: 1.0.0b23.1
+    by: JJRPF
+    date: '2026-12-26'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261226-omarchy-92-sweep3.md
+    kernel: ecade607cd56
+    note: 'Omarchy -92, OS fw 27.2 (mBoot-20457.61.4). Kernel spi0.0 MTD partition
+      0x000000700000-0x000000800000 ("nvram") live; /sys/class/mtd/mtd0..4 show mtd0=aura_stage1.log
+      (16384 B, ram), mtd1=aura_stage2.log (16384 B, ram), mtd2=adt (507904 B, ram),
+      mtd3=nvram (1048576 B, nor), mtd4=firmware (7340032 B, nor). Remains partial:
+      read-only MTD/NVRAM partition presence verified on running system; startup-disk
+      write and reboot-to-macOS/recovery test deferred (no-reboot session).'
+    state: partial
   perf-pmu:
     aura: 1.0.0b23.1
     by: JJRPF
