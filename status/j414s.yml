@@ -51,6 +51,21 @@ features:
       KDE Plasma 6.8.4 Wayland cleanly across multiple boots; SELinux enforcing, 0
       failed units.
     state: working
+  boot-attestation:
+    aura: 1.0.0b23.1
+    by: JJRPF
+    date: '2026-12-26'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261226-omarchy-92-sweep2.md
+    issue: https://github.com/aurora-silicon/aurora-platform/issues/57
+    kernel: ecade607cd56
+    note: 'Omarchy -92, OS fw 27.2 (mBoot-20457.61.4). Read-only live /dev/sep-attest
+      + /dev/sep-pnon challenges (32 B 0.937 s, 16 B 0.936 s) verified with sep_stage1/verifier.py:
+      chip 0x6020, AONSecurity 0x2f, nonce/TBPM match, self-SPKI and outer OSK ECDSA
+      PASS, 5-event sealed AURMBL01 (728 B, slot_flags 0x6, locked, replay match +
+      independent SHA-384 witness match on t6020-j414s.dtb and u-boot-nodtb.bin);
+      Touch ID stayed healthy (aurora-sep status PASS 23/0/0). Remains partial because
+      default boot is advisory with lockdown=none and no /dev/tpmrm0 (aurora-platform#57).'
+    state: partial
   cam-privacy-led:
     aura: 1.0.0b23.1-1-g839d6986
     by: bayasdev
@@ -147,14 +162,29 @@ features:
       10-bit) worked through full-day desktop use with USB hub and USB audio.
     state: working
   gpu:
-    aura: 1.0.0b23.1-1-g839d6986
-    by: bayasdev
-    date: '2026-12-22'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261222-fedora45-86.md
-    kernel: 461837dc6091
-    note: Fedora 45 -86, OS fw 27.2. Direct OpenGL 4.6 / GLES 3.2 and Borealis Vulkan
-      1.4.370 accelerated on Apple M2 Pro (G14S B1, Mesa 27.0.0-devel ede6b1ff5d);
-      peak GPU clocks not directly measured.
+    aura: 1.0.0b23.1
+    by: JJRPF
+    date: '2026-12-26'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261226-omarchy-92-sweep2.md
+    kernel: ecade607cd56
+    note: Omarchy -92, OS fw 27.2 (mBoot-20457.61.4). G14S B1 (rev 0x11, 16 active
+      cores, core_masks 0x1ef/0x1ef, 1398 MHz max via DRM_IOCTL_ASAHI_GET_PARAMS and
+      DT opp-table-gpu); OpenGL 4.6 / GLES 3.2 and Borealis Vulkan 1.4.370 (Mesa 27.0.0-devel
+      git-2ab6c2b129) accelerated, Geekbench 6.7.2 Vulkan 62334 (8/8 workloads), 0
+      GPU faults.
+    state: working
+  hdcp:
+    aura: 1.0.0b23.1
+    by: JJRPF
+    date: '2026-12-26'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261226-omarchy-92-sweep2.md
+    kernel: ecade607cd56
+    note: Omarchy -92, OS fw 27.2 (mBoot-20457.61.4). CONFIG_DRM_APPLE_HDCP=y and
+      CONFIG_APPLE_SEP_HDCP_INTERFACE=y active with SEP hdcp endpoint; external HDMI-A-1
+      and DP-1..3 (including connected DP-3 3840x2160@143.99Hz over TB4 dock) expose
+      Content Protection and HDCP Content Type (Type0/Type1) while eDP-1 omits them.
+      Active KMS Desired -> Enabled authentication not exercised while compositor
+      holds DRM master.
     state: partial
   hdr:
     aura: 1.0.0b23.1-1-g839d6986
