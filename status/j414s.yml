@@ -9,6 +9,29 @@ features:
     note: Fedora 45 -86, OS fw 27.2. macsmc-battery telemetry accurate and 75-80%
       charge limit (auto-discharge) held across docked and battery use.
     state: working
+  bench-cpu:
+    aura: 1.0.0b23.1
+    by: JJRPF
+    date: '2026-12-26'
+    evidence: https://browser.geekbench.com/v6/cpu/19643026
+    kernel: ecade607cd56
+    note: 'Omarchy -92, OS fw 27.2 (mBoot-20457.61.4), AC power, balanced profile
+      (apple-clpc). Geekbench 6.7.2 Preview Linux/AArch64 CPU PASS (32/32 workloads,
+      10-core Apple M2 Pro): SC 2420 (Int 2396, FP 2466) / MC 9964 (Int 9622, FP 10631).
+      0 new kernel log lines, 0 failed systemd units.'
+    state: working
+  bench-gpu:
+    aura: 1.0.0b23.1
+    by: JJRPF
+    date: '2026-12-26'
+    evidence: https://browser.geekbench.com/v6/compute/7028820
+    kernel: ecade607cd56
+    note: 'Omarchy -92, OS fw 27.2 (mBoot-20457.61.4), Borealis Vulkan (mesa-aurora
+      27.0.0-devel 2ab6c2b129, Apple M2 Pro G14S B1), AC power, balanced profile.
+      Geekbench 6.7.2 Preview Linux/AArch64 GPU Vulkan PASS (8/8 workloads): Vulkan
+      62334. 0 new kernel log lines, 0 failed systemd units. OpenCL not run (rusticl
+      not shipped in mesa-aurora).'
+    state: working
   bluetooth:
     aura: 1.0.0b23.1-1-g839d6986
     by: bayasdev
