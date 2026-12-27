@@ -1,5 +1,17 @@
 # Status for j414s. Edit with tools/hv set; history: git log -p status/j414s.yml
 features:
+  ane:
+    aura: 1.0.0b23.2-1
+    by: JJRPF
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261226-omarchy-beta4-7.4.0-aurora22.md
+    kernel: de3d42b76e4f
+    note: Omarchy Beta 4 (7.4.0-aurora22), OS fw 27.2. 284000000.ane binds cleanly
+      (ane_t6021 + IOMMU + power domains) with zero kernel errors, but T602x currently
+      only has H14 request_firmware() (13.5 selene) and no 27.2 preload path wired
+      yet (no /dev/accel/accel0; omarchy-ane-firmware-fetch refuses on stub 27.2;
+      omarchy-ane-smoke fails 0/20).
+    state: partial
   battery:
     aura: 1.0.0b23.1-1-g839d6986
     by: bayasdev
